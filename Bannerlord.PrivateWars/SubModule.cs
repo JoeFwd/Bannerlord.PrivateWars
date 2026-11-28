@@ -125,10 +125,6 @@ namespace Bannerlord.PrivateWars
             starter.AddBehavior(new DadgSallyOutCampaignBehavior(
                 _serviceProvider.GetRequiredService<PrivateWarSallyOutPolicy>(),
                 _serviceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILogger<DadgSallyOutCampaignBehavior>>()));
-
-            // The king keeps fiefs opened to claim: no post-capture auction.
-            starter.RemoveBehaviors<SettlementClaimantCampaignBehavior>();
-            starter.AddBehavior(new DadgSettlementClaimantCampaignBehavior());
         }
     }
 }

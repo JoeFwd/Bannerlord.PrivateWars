@@ -82,6 +82,18 @@ namespace Bannerlord.PrivateWars.Patches
             typeof(Hero),
             typeof(Settlement));
 
+        public static MethodInfo ClaimantOnSettlementOwnerChanged() => ResolveExact(
+            typeof(SettlementClaimantCampaignBehavior),
+            nameof(SettlementClaimantCampaignBehavior.OnSettlementOwnerChanged),
+            BindingFlags.Instance | BindingFlags.Public,
+            typeof(void),
+            typeof(Settlement),
+            typeof(bool),
+            typeof(Hero),
+            typeof(Hero),
+            typeof(Hero),
+            typeof(ChangeOwnerOfSettlementAction.ChangeOwnerOfSettlementDetail));
+
         public static MethodInfo MapEventUpdate() => ResolveExact(
             typeof(MapEvent),
             "Update",

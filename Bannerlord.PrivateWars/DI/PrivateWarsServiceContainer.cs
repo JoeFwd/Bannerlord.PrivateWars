@@ -107,6 +107,7 @@ namespace Bannerlord.PrivateWars.DI
             services.AddSingleton<IPatch, PrivateWarAssaultGateDisarmPatch>();
             services.AddSingleton<IPatch, PrivateWarAssaultGateAnswerPatch>();
             services.AddSingleton<IPatch, PrivateWarSiegeOwnerPatch>();
+            services.AddSingleton<IPatch, PrivateWarClaimantVotePatch>();
             // The feud as a virtual kingdom for vanilla's siege planner
             services.AddSingleton<IPatch, PrivateWarSiegeTargetsPatch>();
             services.AddSingleton<IPatch, PrivateWarFrontierScorePatch>();
