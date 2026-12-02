@@ -40,6 +40,12 @@ namespace Bannerlord.PrivateWars
         {
             base.OnSubModuleLoad();
 
+            // A consumer turned the mechanism off before this module loaded.
+            if (!PrivateWarsRuntimeServices.IsEnabled)
+            {
+                return;
+            }
+
             _serviceProvider = new PrivateWarsServiceContainer().Build();
             PrivateWarsRuntimeServices.Set(_serviceProvider);
 
@@ -54,6 +60,11 @@ namespace Bannerlord.PrivateWars
         protected override void InitializeGameStarter(Game game, IGameStarter starterObject)
         {
             base.InitializeGameStarter(game, starterObject);
+
+            if (!PrivateWarsRuntimeServices.IsEnabled)
+            {
+                return;
+            }
 
             // Deferred until GameTexts is initialised; the guard applies both village postfixes once.
             if (!_villageMenuPatchesApplied)

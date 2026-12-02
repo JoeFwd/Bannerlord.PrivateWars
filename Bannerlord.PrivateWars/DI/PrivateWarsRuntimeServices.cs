@@ -17,6 +17,16 @@ public static class PrivateWarsRuntimeServices
         Current = serviceProvider;
     }
 
+    /// <summary>
+    /// False when a consumer turned the mechanism off through
+    /// <see cref="PrivateWarsApiFactory.Create"/>. The SubModule then wires nothing, and the API
+    /// answers every query with empty or false because <see cref="Current"/> stays null.
+    /// </summary>
+    public static bool IsEnabled { get; private set; } = true;
+
+    public static void SetEnabled(bool enabled)
+        => IsEnabled = enabled;
+
     private static ILoggerFactory? _externalLoggerFactory;
 
     /// <summary>

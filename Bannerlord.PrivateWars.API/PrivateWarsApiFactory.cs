@@ -15,11 +15,18 @@ public static class PrivateWarsApiFactory
     /// own logger. Must be called before the private-war SubModule finishes loading (e.g. from your
     /// own SubModule constructor).
     /// </para>
+    /// <para>
+    /// Pass <paramref name="enabled"/> false to turn the mechanism off: the private-war SubModule
+    /// then applies no patches and adds no behaviours or models, and the API degrades to empty and
+    /// false. The same load-order requirement applies.
+    /// </para>
     /// </summary>
-    public static IPrivateWarsApi Create(ILoggerFactory? loggerFactory = null)
+    public static IPrivateWarsApi Create(ILoggerFactory? loggerFactory = null, bool enabled = true)
     {
         if (loggerFactory != null)
             PrivateWarsRuntimeServices.SetExternalLoggerFactory(loggerFactory);
+
+        PrivateWarsRuntimeServices.SetEnabled(enabled);
 
         return new PrivateWarsApi(
             Resolve<IPrivateWarRepository>,
