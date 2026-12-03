@@ -11,8 +11,8 @@ public class PrivateWarBattleScopePatchTargetTests
         => Assert.NotNull(PrivateWarHarmonyPatchTargets.MapEventUpdate());
 
     [Fact]
-    public void MapEventFinishBattle_Resolves()
-        => Assert.NotNull(PrivateWarHarmonyPatchTargets.MapEventFinishBattle());
+    public void MapEventFinalizeEventAux_Resolves()
+        => Assert.NotNull(PrivateWarHarmonyPatchTargets.MapEventFinalizeEventAux());
 
     [Fact]
     public void KingdomIsAtWarWith_Resolves()

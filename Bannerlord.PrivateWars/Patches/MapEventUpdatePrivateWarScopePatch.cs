@@ -58,16 +58,22 @@ namespace Bannerlord.PrivateWars.Patches
         private static void ExitScope() => PrivateWarBattleScope.Faction = null;
     }
 
-    // Update finishes a won battle inline: FinishBattle -> FinalizeEventAux -> SiegeCompleted -> the capture
-    // and every OnSettlementOwnerChanged handler. Inside the scope those see the kingdom at war with itself,
-    // and PartyDiplomaticHandlerCampaignBehavior evicts the capturer's fresh garrison from its own castle
-    // (a garrison with no CurrentSettlement then NREs in IsGarrisonStarving). Close the scope there.
-    public class MapEventFinishBattleExitPrivateWarScopePatch : IPatch
+    // Update finishes a won battle inline: FinalizeEventAux -> SiegeCompleted -> the capture and every
+    // OnSettlementOwnerChanged handler. Inside the scope those see the kingdom at war with itself, and
+    // PartyDiplomaticHandlerCampaignBehavior evicts the capturer's fresh garrison from its own castle
+    // (a garrison with no CurrentSettlement then NREs in IsGarrisonStarving). Update reaches
+    // FinalizeEventAux through FinishBattle, and also through FinalizeEvent when the simulation removes a
+    // side's last party, so close the scope at FinalizeEventAux itself.
+    // Not on FinishBattle either way: Harmony compiles its Update replacement while patching Update, before
+    // FinishBattle is patched, and the JIT inlines the 15-byte FinishBattle into it, so a FinishBattle patch
+    // never runs outside a debugger (seen in a PerfView JIT inlining trace). FinalizeEventAux is too large
+    // to inline.
+    public class MapEventFinalizeExitPrivateWarScopePatch : IPatch
     {
-        public MethodInfo TargetMethod => PrivateWarHarmonyPatchTargets.MapEventFinishBattle();
+        public MethodInfo TargetMethod => PrivateWarHarmonyPatchTargets.MapEventFinalizeEventAux();
 
         public MethodInfo? PatchMethod =>
-            AccessTools.Method(typeof(MapEventFinishBattleExitPrivateWarScopePatch), nameof(ExitScope));
+            AccessTools.Method(typeof(MapEventFinalizeExitPrivateWarScopePatch), nameof(ExitScope));
 
         public PatchType PatchType => PatchType.Prefix;
 

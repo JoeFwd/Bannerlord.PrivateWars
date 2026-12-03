@@ -100,10 +100,10 @@ namespace Bannerlord.PrivateWars.Patches
             BindingFlags.Instance | BindingFlags.NonPublic,
             typeof(void));
 
-        public static MethodInfo MapEventFinishBattle() => ResolveExact(
+        public static MethodInfo MapEventFinalizeEventAux() => ResolveExact(
             typeof(MapEvent),
-            "FinishBattle",
-            BindingFlags.Instance | BindingFlags.Public,
+            "FinalizeEventAux",
+            BindingFlags.Instance | BindingFlags.NonPublic,
             typeof(void));
 
         public static MethodInfo KingdomIsAtWarWith() => ResolveExact(
